@@ -36,5 +36,13 @@ public class Banco {
 	    cuenta.setSaldoActual(cuenta.getSaldoActual() + monto);
 	    return true;
 	}
+	
+	public boolean retirar(double monto, Cuenta cuenta) {
+	    if (cuenta == null || monto <= 0 || monto > cuenta.getSaldoActual()) {
+	        return false;
+	    }
+	    cuenta.setSaldoActual(cuenta.getSaldoActual() - monto);
+	    return true;
+	}
 
 }
