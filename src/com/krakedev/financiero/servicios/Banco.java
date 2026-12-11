@@ -5,9 +5,9 @@ import com.krakedev.financiero.entidades.Cuenta;
 
 public class Banco {
 	private int ultimoCodigo = 1000;
-	
+
 	public Banco() {
-		
+
 	}
 
 	public int getUltimoCodigo() {
@@ -17,16 +17,24 @@ public class Banco {
 	public void setUltimoCodigo(int ultimoCodigo) {
 		this.ultimoCodigo = ultimoCodigo;
 	}
-	
+
 	public Cuenta crearCuenta(Cliente cliente) {
-		
+
 		String codigoStr = ultimoCodigo + "";
 		ultimoCodigo++;
-		
+
 		Cuenta cuenta = new Cuenta(codigoStr);
 		cuenta.setPropietario(cliente);
 		return cuenta;
-		
+
 	}
-	
+
+	public boolean depositar(double monto, Cuenta cuenta) {
+		if (cuenta == null || monto <= 0) {
+	        return false;
+	    }
+	    cuenta.setSaldoActual(cuenta.getSaldoActual() + monto);
+	    return true;
+	}
+
 }
