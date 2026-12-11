@@ -44,5 +44,19 @@ public class Banco {
 	    cuenta.setSaldoActual(cuenta.getSaldoActual() - monto);
 	    return true;
 	}
+	
+	public boolean transferir(Cuenta origen, Cuenta destino, double monto) {
+	    if (origen == null || destino == null || origen == destino || monto <= 0) {
+	        return false;
+	    }
+	    if (!retirar(monto, origen)) {
+	        return false;
+	    }
+	    if (!depositar(monto, destino)) {
+	        depositar(monto, origen);
+	        return false;
+	    }
+	    return true;
+	}
 
 }
